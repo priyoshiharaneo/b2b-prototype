@@ -1,0 +1,144 @@
+/* B2B teacher prototype: shared tokens and shell (header, rail, page), from the Figma "B2B" handoff. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+:root {
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-700: #334155;
+  --slate-900: #0f172a;
+  --content-default: #0a0a0a;
+  --content-medium: #64748b;
+  --surface-default: #ffffff;
+  --primary-50: #edfbfc;
+  --primary-500: #1db1bd;
+  --primary-700: #1d7381;
+  --primary-800: #205d6a;
+  --border-button: #c7e6e4;
+  --green-50: #effce9;
+  --green-200: #bbf0a6;
+  --green-700: #2f7a1c;
+  --green-900: #224d1a;
+  --emerald: #009966;
+  --emerald-50: #ecfdf5;
+  --purple: #8022fe;
+  --purple-50: #f5f3ff;
+  --yellow: #f5b42a;
+  --yellow-50: #fefaec;
+  --page-bg: #f8fafc;
+  --shadow-card: 0 1px 2px -1px rgba(0,0,0,.1), 0 1px 3px 0 rgba(0,0,0,.1);
+  --shadow-rail: 0 4px 8px rgba(0,0,0,.08);
+  --font: 'DM Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font);
+  font-optical-sizing: auto;
+  color: var(--slate-900);
+  background: var(--page-bg);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+/* Header (Schools/Header): 48px, white, hairline, logo centred, account menu right */
+.b2b-header {
+  position: sticky; top: 0; z-index: 20;
+  height: 48px; background: var(--surface-default);
+  border-bottom: 1px solid var(--slate-200);
+  display: flex; align-items: center; justify-content: center;
+}
+.b2b-logo { display: flex; align-items: center; gap: 10px; }
+.b2b-logo img { width: 36px; height: 28px; object-fit: contain; }
+.b2b-logo span { font-weight: 700; font-size: 18px; line-height: 28px; color: var(--content-default); }
+.b2b-account {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; gap: 6px; color: var(--content-medium);
+  background: none; border: 0; padding: 0;
+}
+.b2b-account img:first-child { width: 24px; height: 24px; }
+.b2b-account img:last-child { width: 16px; height: 16px; }
+
+/* Rail (Schools/Rail · teacher): pill, vertically centred on the canvas */
+.b2b-rail {
+  position: fixed; left: 8px; top: calc(50% + 24px); transform: translateY(-50%); z-index: 15;
+  width: 104px; padding: 40px 8px 41px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: var(--surface-default); border: 2px solid var(--surface-default);
+  border-radius: 100px; box-shadow: var(--shadow-rail); backdrop-filter: blur(1px);
+}
+.b2b-rail a {
+  width: 84px; height: 50px; padding: 5px 0; border-radius: 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 14px; line-height: 18.2px; color: var(--content-medium);
+}
+.b2b-rail a img { width: 20px; height: 20px; }
+.b2b-rail a.on { font-weight: 700; }
+.b2b-rail a:hover { background: var(--slate-50); }
+
+/* Page */
+.b2b-page { min-height: calc(100vh - 48px); position: relative; }
+.b2b-page.pattern {
+  background-image: linear-gradient(rgba(248,250,252,.55), rgba(248,250,252,.55)), url(assets/math-pattern.svg);
+  background-size: cover; background-repeat: no-repeat; background-position: center;
+}
+.b2b-content { padding: 8px 8px 8px 152px; }
+.b2b-center { max-width: 720px; margin: 0 auto; padding: 32px 0 64px; }
+
+/* Typography */
+.h-xl { font-weight: 700; font-size: 24px; line-height: 32px; margin: 0; }
+.h-lg { font-weight: 700; font-size: 18px; line-height: 28px; margin: 0; }
+.h-md { font-weight: 600; font-size: 16px; line-height: 24px; margin: 0; }
+.t-sub { color: var(--slate-500); font-size: 14px; line-height: 20px; margin: 0; }
+.t-xs { font-size: 12px; line-height: 16px; }
+
+/* Cards */
+.card { background: var(--surface-default); border-radius: 16px; box-shadow: var(--shadow-card); }
+
+/* Who-does-what chips */
+.chip-you {
+  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 10px;
+  background: var(--slate-100); border: 1px solid var(--slate-200);
+  font-weight: 600; font-size: 12px; line-height: 16px; color: var(--slate-500); flex: none;
+}
+.chip-neo {
+  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 6px;
+  background: var(--primary-700); border: 1px solid var(--primary-800);
+  font-weight: 600; font-size: 12px; line-height: 16px; color: var(--slate-50); flex: none;
+}
+.std-chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 6px;
+  background: var(--green-50); border: 1px solid var(--green-200);
+  font-weight: 600; font-size: 12px; line-height: normal; color: var(--green-700);
+}
+.std-chip img { width: 10px; height: 10px; margin: 2px; }
+.status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 8px; font-weight: 500; font-size: 12px; }
+.status.ongoing { background: var(--green-200); color: var(--green-900); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 17px; border-radius: 10px; font-weight: 500; font-size: 14px; line-height: 20px;
+  border: 1px solid var(--border-button); background: #fafafa; color: #1a1a1a;
+  box-shadow: 0 1px 1px rgba(0,0,0,.05);
+}
+.btn:hover { background: var(--slate-50); }
+.btn.primary { height: 40px; padding: 0 20px; background: var(--primary-700); border-color: var(--primary-700); color: #fff; }
+.btn.primary:hover { background: var(--primary-800); }
+.btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: #fff; color: var(--primary-500); border-color: var(--border-button); }
+.link-add { display: inline-flex; align-items: center; gap: 6px; color: var(--primary-500); font-weight: 500; background: none; border: 0; padding: 0; }
+.link-add img { width: 16px; height: 16px; }
+
+@media (max-width: 900px) {
+  .b2b-rail { display: none; }
+  .b2b-content { padding: 8px 16px; }
+}

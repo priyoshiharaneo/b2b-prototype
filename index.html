@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neomind · Teacher home</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .home { display: flex; flex-direction: column; gap: 28px; padding: 16px 24px 32px 0; }
+  .home-hello { display: flex; flex-direction: column; gap: 4px; }
+  .sec { display: flex; flex-direction: column; gap: 16px; }
+  .sec-head { display: flex; align-items: center; gap: 16px; }
+
+  .starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .start {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 16px;
+    transition: box-shadow .15s, transform .15s;
+  }
+  .start:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); transform: translateY(-1px); }
+  .start::before { content: ''; position: absolute; left: 2px; right: 2px; top: -4px; height: 10px; background: var(--bar); }
+  .start-top { display: flex; align-items: center; gap: 12px; }
+  .start-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--tint); flex: none; }
+  .start-ic img { width: 20px; height: 20px; }
+  .start-ic img.lg { width: 24px; height: 24px; }
+  .start-top .h-md { flex: 1; }
+  .start-top > img { width: 20px; height: 20px; }
+  .start-row { display: flex; align-items: center; gap: 8px; }
+  .start.lesson { --bar: var(--emerald); --tint: var(--emerald-50); }
+  .start.personal { --bar: var(--purple); --tint: var(--purple-50); }
+  .start.assess { --bar: var(--yellow); --tint: var(--yellow-50); }
+
+  .plans { display: flex; flex-wrap: wrap; gap: 16px; }
+  .plan { width: 444px; max-width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 16px; box-shadow: 0 1px 1px rgba(0,0,0,.1), 0 1px 1.5px rgba(0,0,0,.1); }
+  .plan-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .plan-top .h-md { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plan-meta { display: flex; align-items: center; gap: 6px; color: #55555f; font-size: 14px; line-height: 1.2; }
+  .plan-meta i { width: 3px; height: 3px; border-radius: 1.5px; background: #a4a4ae; }
+  .plan-stds { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .empty {
+    display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 49px 96px;
+    background: var(--surface-default); border: 1px dashed var(--slate-300); border-radius: 12px; text-align: center;
+  }
+  .empty-txt { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .empty-txt img { width: 24px; height: 24px; margin-bottom: 6px; }
+  .empty-txt .t-sub { line-height: 22.75px; }
+
+  @media (max-width: 1100px) { .starts { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .home { padding-right: 0; } .empty { padding: 32px 16px; } }
+</style>
+</head>
+<body data-rail="home">
+<main class="b2b-page pattern">
+  <div class="b2b-content">
+    <div class="home">
+      <div class="home-hello">
+        <h1 class="h-xl">Welcome, Renata Ocasio</h1>
+        <p class="t-sub">Westbrook Middle School, grades 5 and 6</p>
+      </div>
+
+      <section class="sec">
+        <h2 class="h-lg">Get started</h2>
+        <div class="starts">
+          <a class="card start lesson" href="./lesson.html">
+            <div class="start-top">
+              <span class="start-ic"><img src="assets/icon-list-ordered-green.svg" alt=""></span>
+              <span class="h-md">Lesson by lesson</span>
+              <img src="assets/arrow-right-green.svg" alt="">
+            </div>
+            <div class="start-row"><span class="chip-you">You</span>Pick the standards and their order</div>
+            <div class="start-row"><span class="chip-neo">Neomind</span>writes every lesson</div>
+          </a>
+          <a class="card start personal" href="./study-plan.html">
+            <div class="start-top">
+              <span class="start-ic"><img src="assets/icon-sparkles-purple.svg" alt=""></span>
+              <span class="h-md">Personalized</span>
+              <img src="assets/arrow-right-purple.svg" alt="">
+            </div>
+            <div class="start-row"><span class="chip-you">You</span>Pick the goal, students and dates</div>
+            <div class="start-row"><span class="chip-neo">Neomind</span>Test each student then builds their path</div>
+          </a>
+          <a class="card start assess" href="./assessment.html">
+            <div class="start-top">
+              <span class="start-ic"><img class="lg" src="assets/icon-clipboard-check-yellow.svg" alt=""></span>
+              <span class="h-md">Assessment</span>
+              <img src="assets/arrow-right-yellow.svg" alt="">
+            </div>
+            <div class="start-row"><span class="chip-you">You</span>Pick the standards and the students</div>
+            <div class="start-row"><span class="chip-neo">Neomind</span>Builds and scores the test</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="sec" id="plans">
+        <div class="sec-head">
+          <h2 class="h-lg">Your study plans</h2>
+          <a class="link-add" href="./study-plan.html"><img src="assets/icon-plus-primary.svg" alt="">Create Study plan</a>
+        </div>
+        <div class="plans" id="plan-list"></div>
+      </section>
+
+      <section class="sec">
+        <h2 class="h-lg">Your assessments</h2>
+        <div id="assess-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="shared.js"></script>
+<script>
+  const esc = (t) => B2B.esc(t);
+  const SEED = {
+    title: 'Adding fractions with unlike denominators',
+    meta: 'Grade 5 · Period 3, 4 and 5', dates: 'Oct 21 – Nov 20',
+    standards: ['5.NF.A.1'], status: 'Ongoing', href: './lesson.html#ongoing',
+  };
+  const s = B2B.state();
+  const plans = (s.plans || []).concat([SEED]);
+
+  const planCard = (p) => `
+    <a class="card plan" href="${esc(p.href || '#')}">
+      <div class="plan-top"><span class="h-md">${esc(p.title)}</span>${p.status ? `<span class="status ongoing">${esc(p.status)}</span>` : ''}</div>
+      <div class="plan-meta"><span>${esc(p.meta)}</span><i></i><span>${esc(p.dates)}</span></div>
+      <div class="plan-stds">${(p.standards || []).map((c) => `<span class="std-chip"><img src="assets/icon-list-ordered-chip.svg" alt="">${esc(c)}</span>`).join('')}</div>
+    </a>`;
+  document.getElementById('plan-list').innerHTML = plans.map(planCard).join('');
+
+  const assessments = s.assessments || [];
+  document.getElementById('assess-list').innerHTML = assessments.length
+    ? `<div class="plans">${assessments.map(planCard).join('')}</div>`
+    : `<div class="empty">
+        <div class="empty-txt">
+          <img src="assets/icon-clipboard-list.svg" alt="">
+          <p class="h-md">Your assessments show up here</p>
+          <p class="t-sub">An assessment shows where a group stands on a standard, so Neomind can build each student's learning path.</p>
+        </div>
+        <a class="btn" href="./assessment.html">Create Assessment</a>
+      </div>`;
+</script>
+</body>
+</html>
